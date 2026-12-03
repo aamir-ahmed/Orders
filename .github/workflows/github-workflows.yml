@@ -1,20 +1,17 @@
-name: Run Every 10 Minutes
+name: Automated API tests using Postman CLI
 
-on:
-  push:
-  workflow_dispatch:
+on: push
 
 jobs:
   automated-api-tests:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Install Postman CLI
         run: |
-          curl -o- "https://dl-cli.pstmn.io/install/osx_64.sh" | sh
+          curl -o- "https://dl-cli.pstmn.io/install/linux64.sh" | sh
       - name: Login to Postman CLI
         run: postman login --with-api-key ${{ secrets.POSTMAN_API_KEY }}
       - name: Run API tests
         run: |
-          postman spec lint "f5988249-ec5d-428e-93e5-2a700fcd9ea1" --report-events
-          postman collection run "53143593-7c483314-4793-4dec-9230-f58990c5f7d8" -e "53143593-6370a9ae-d483-4c8b-a9bb-2d1f2c1fedfe" --report-events
+          postman collection run "53143593-0d70c254-cc8c-4883-8eff-1f1ab55e517b" -e "53143593-c8a6d2b5-acbc-4e06-9f1e-5b5dc0ac6c9b"
